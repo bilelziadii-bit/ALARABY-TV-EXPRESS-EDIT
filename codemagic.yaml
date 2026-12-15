@@ -11,7 +11,16 @@ workflows:
           echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
       - name: Build Debug APK
         script: |
-          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cd android
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.7 --distribution-type all || true
+          fi
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
     artifacts:
       - android/app/build/outputs/**/*.apk
       - android/app/build/outputs/**/*.aab
