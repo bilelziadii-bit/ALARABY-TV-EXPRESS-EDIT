@@ -1,0 +1,17 @@
+workflows:
+  android-express-edit:
+    name: Alaraby TV Express Edit Android Build
+    max_build_duration: 60
+    environment:
+      vars:
+        PACKAGE_NAME: "com.alaraby.tvcam"
+    scripts:
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+      - name: Build Debug APK
+        script: |
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/**/*.apk
+      - android/app/build/outputs/**/*.aab
